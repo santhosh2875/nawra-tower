@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nawra · Dubai Hills</title>
+  <meta name="description" content="Nawra: 24 bronze and glass floors on the fairways of Dubai Hills. Choose a floor, step inside, book a viewing.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#17100b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317100b'/%3E%3Cpath d='M9 25V9a3 3 0 0 1 6 0v16M17 25V6a3 3 0 0 1 6 0v19' fill='none' stroke='%23e9b577' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="home" class="is-intro">
+  <main id="world" aria-label="Nawra tower">
+    <!-- app.js puts one scene per picture here -->
+  </main>
+  <div id="flybox"><video id="fly" muted playsinline preload="auto" hidden></video><div class="shade"></div></div>
+  <canvas id="clouds" aria-hidden="true"></canvas>
+
+  <header class="top">
+    <a class="brand" href="#/"><b>Nawra</b><span id="where">Dubai Hills · 100 m</span></a>
+    <nav class="tabs glass" aria-label="Main">
+      <a href="#/" data-tab="home">Residences</a>
+      <a href="#/penthouse" data-tab="penthouse">Penthouse</a>
+      <a href="#/arrival" data-tab="arrival">Arrival</a>
+      <i aria-hidden="true"></i>
+    </nav>
+    <button class="btn" type="button" data-book>Book a viewing</button>
+  </header>
+
+  <div class="picker" id="picker">
+    <button class="picker-btn glass" type="button" aria-expanded="false" aria-controls="picker-list"><span>Choose a floor</span><b id="picker-now"></b><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+    <div class="picker-list glass" id="picker-list" hidden></div>
+  </div>
+
+  <section class="copy copy-home">
+    <h1>Nawra</h1>
+    <p>Twenty-four floors of bronze and glass on the fairways of Dubai Hills. Two gardens in the sky, and one penthouse with its own pool.</p>
+    <div class="row">
+      <button class="btn" type="button" data-choose>Choose your floor</button>
+      <dl><div><dt>24</dt><dd>Floors</dd></div><div><dt>100 m</dt><dd>Tall</dd></div><div><dt>1</dt><dd>Penthouse</dd></div></dl>
+    </div>
+  </section>
+
+  <section class="copy copy-floor" aria-live="polite">
+    <div class="step"><button type="button" data-step="1" aria-label="One floor up"><svg viewBox="0 0 12 8"><path d="M1 7l5-5 5 5"/></svg></button><button type="button" data-step="-1" aria-label="One floor down"><svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg></button></div>
+    <div><h2 id="floor-name"></h2><p id="floor-facts"></p></div>
+    <nav class="rooms" id="rooms" aria-label="Rooms on this floor"></nav>
+  </section>
+
+  <div class="hours glass" id="hours">
+    <svg viewBox="0 0 24 24" class="sun" aria-hidden="true"><circle cx="12" cy="12" r="4.4"/><path d="M12 2.5v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100"/></svg>
+    <div class="track"><input type="range" id="hour" min="0" max="1000" value="0" aria-label="Time of day"><output for="hour" id="hour-out">6:15 PM</output></div>
+    <svg viewBox="0 0 24 24" class="moon" aria-hidden="true"><path d="M19.500 14.600A8 8 0 0 1 9.400 4.500a8 8 0 1 0 10.100 10.100z"/></svg>
+  </div>
+
+  <section class="copy copy-arrival">
+    <h2>Arrival</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <button class="turn glass" id="turn" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12V5" id="turn-hand"/></svg><b id="turn-deg">360° view</b><span id="turn-side"></span></button>
+  <p class="credit">Concept by <a href="https://builtbysanthosh.pages.dev" rel="noopener" target="_blank">Santhosh</a></p>
+
+  <div class="tip glass" id="tip" aria-hidden="true"></div>
+
+  <div class="veil" id="room" role="dialog" aria-modal="true" aria-labelledby="room-name" hidden>
+    <div class="room">
+      <div class="pano" id="pano" tabindex="0" aria-label="Room view. Drag, or use the left and right arrow keys, to look around.">
+        <div class="pano-cam"><img id="pano-img" alt="" draggable="false"></div>
+        <div class="dial"><svg viewBox="-30 -30 60 60" aria-hidden="true"><circle r="29"/><path id="dial-view"/><circle r="3" class="dot"/></svg><p><b id="dial-deg"></b><span>Drag to look around</span></p></div>
+        <button class="close" type="button" data-close aria-label="Close the room"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+      </div>
+      <footer>
+        <div><small id="room-where"></small><h2 id="room-name"></h2><p id="room-line"></p></div>
+        <div class="room-nav"><button type="button" data-room="-1" aria-label="Previous room"><svg viewBox="0 0 8 12"><path d="M7 1L2 6l5 5"/></svg></button><button type="button" data-room="1" aria-label="Next room"><svg viewBox="0 0 8 12"><path d="M1 1l5 5-5 5"/></svg></button></div>
+        <button class="btn" type="button" data-book>Book a viewing</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="veil veil-side" id="book" role="dialog" aria-modal="true" aria-labelledby="book-title" hidden>
+    <form class="book" novalidate>
+      <button class="close" type="button" data-close aria-label="Close"><svg viewBox="0 0 12 12"><path d="M1 1l10 10M11 1L1 11"/></svg></button>
+      <h2 id="book-title">Book a viewing</h2>
+      <p id="book-for"></p>
+      <fieldset><legend>Day</legend><div class="chips" id="book-days"></div></fieldset>
+      <fieldset><legend>Time</legend><div class="chips" id="book-times"></div></fieldset>
+      <label>Your name<input name="name" autocomplete="name" required></label>
+      <label>Phone or email<input name="contact" autocomplete="off" required></label>
+      <p class="err" id="book-err" role="alert"></p>
+      <button class="btn" type="submit">Request this viewing</button>
+    </form>
+  </div>
+
+  <script src="assets/have.js"></script>
+  <script src="data.js"></script>
+  <script src="clouds.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
